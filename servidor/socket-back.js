@@ -6,10 +6,18 @@ import registrarEventosCadastro from "./registrarEventos/Cadastro.js";
 import registrarEventosLogin from "./registrarEventos/login.js";
 
 import io from "./servidor.js";
+import autorizarUsuario from "./middlewares/autorizarUsuario.js";
 
-io.on("connection", (socket) => {
-  registrarEventosCadastro(socket, io)
-  registrarEventosLogin(socket, io)
-  registrarEventosInicio(socket, io)
-  registrarEventosDocumentos(socket,io)
+const nspUsuarios = io.of("/usuarios")
+
+nspUsuarios.use(autorizarUsuario);
+
+nspUsuarios.on("connection", (socket) =>{
+  registrarEventosInicio(socket, io);
+  registrarEventosDocumentos(socket, io);
+})
+
+io.of("/").on("connection", (socket) => {
+  registrarEventosCadastro(socket, io);
+  registrarEventosLogin(socket, io);
 });
