@@ -1,8 +1,8 @@
 import "dotenv/config"
 
-import registrarEventosDocumentos from "./registrarEventos/Documentos.js";
-import registrarEventosInicio from "./registrarEventos/Inicio.js";
-import registrarEventosCadastro from "./registrarEventos/Cadastro.js";
+import registrarEventosDocumentos from "./registrarEventos/documento.js";
+import registrarEventosInicio from "./registrarEventos/inicio.js";
+import registrarEventosCadastro from "./registrarEventos/cadastro.js";
 import registrarEventosLogin from "./registrarEventos/login.js";
 
 import io from "./servidor.js";
